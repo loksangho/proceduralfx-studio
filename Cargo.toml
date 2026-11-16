@@ -7,7 +7,10 @@ license = "PolyForm-Noncommercial-1.0.0"
 [dependencies]
 # The egui UI framework. Draws with wgpu (Bevy's GPU layer), falling back to OpenGL (glow).
 eframe = { version = "0.33", features = ["wgpu"] }
-rfd = "0.9"
+# File dialogs. GTK 3 on Linux, as before (newer rfd defaults to desktop portals).
+# Past 0.9: its old `windows` crate binds std's WaitOnAddress to vertdll.dll under
+# Rust 1.100 and the app crashes (rust-lang/rust#165915).
+rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
 image = "0.25"
 # Tiled, mip-mapped EXR textures for MoonRay (already used by image).
 exr = "1.74"
